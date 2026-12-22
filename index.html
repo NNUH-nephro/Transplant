@@ -255,6 +255,9 @@ dl.help dd{margin:4px 0 0;color:var(--ink);font-size:13.5px;max-width:80ch}
   #printAll{display:block!important}
 }
 
+#filesFab{position:fixed;left:0;top:46%;z-index:60;writing-mode:vertical-rl;transform:rotate(180deg);background:#224054;color:#fff;text-decoration:none;font:600 13px system-ui,sans-serif;padding:14px 8px;border-radius:0 10px 10px 0;box-shadow:0 2px 8px rgba(0,0,0,.25);letter-spacing:.04em}
+#filesFab:hover{background:#2f5a75}
+@media print{#filesFab{display:none!important}}
 </style>
 </head>
 <body>
@@ -288,7 +291,9 @@ dl.help dd{margin:4px 0 0;color:var(--ink);font-size:13.5px;max-width:80ch}
       <button class="tab" data-tab="overview">Overview</button>
       <button class="tab" data-tab="intake">Donor Questionnaire</button>
       <button class="tab" data-tab="donor">Donor checklist</button>
+      <button class="tab" data-tab="dhist">Donor history</button>
       <button class="tab" data-tab="recipient">Recipient checklist</button>
+      <button class="tab" data-tab="rhist">Recipient history</button>
       <button class="tab" data-tab="rfu">Recipient follow-up</button>
       <button class="tab" data-tab="dfu">Donor follow-up</button>
       <button class="tab" data-tab="help">How to use</button>
@@ -296,6 +301,7 @@ dl.help dd{margin:4px 0 0;color:var(--ink);font-size:13.5px;max-width:80ch}
 </nav>
 <div id="patientBanner" class="patient-banner" style="display:none"></div>
 
+<a id="filesFab" href="https://drive.google.com/drive/folders/1emVGacfTxbF1aDX3K6UbrSM7e4woeHbW?usp=drive_link" target="_blank" rel="noopener" title="Open the shared Files folder (Google Drive)">&#128193; Files</a>
 <main id="app"></main>
 <div id="modalRoot"></div>
 
@@ -303,7 +309,7 @@ dl.help dd{margin:4px 0 0;color:var(--ink);font-size:13.5px;max-width:80ch}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" onerror="window.__jspdfFailed=true"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js" onerror="window.__jspdfFailed=true"></script>
 <script>
-window.__DATA__ = {"donor": [{"group": "A. Referral, Eligibility and Legal Screening"}, {"key": "d1", "ref": "G1.2", "text": "Donor is an adult (≥ 18 years) and mental capacity confirmed", "gate": false, "answerType": "yesno"}, {"key": "d2", "ref": "G1.2", "text": "Relationship to recipient documented (relative to 4th degree) with supporting documents", "gate": false, "answerType": "yesno"}, {"key": "d3", "ref": "G1.5", "text": "Government-issued identification copy on file (donor and recipient)", "gate": false, "answerType": "yesno"}, {"key": "d5", "ref": "G2.2", "text": "Initial medical history taken (chronic illness, medicines, surgery, obstetric, family history)", "gate": false}, {"key": "d6", "ref": "G2.2", "text": "Physical examination completed including BMI", "gate": false}, {"key": "d7", "ref": "G2.2", "text": "Blood pressure recorded on at least two separate occasions", "gate": false}, {"key": "d8", "ref": "G2.2", "text": "Screening contraindications excluded (diabetes, uncontrolled HTN, kidney disease, malignancy, psychiatric illness)", "gate": false}, {"group": "B. Laboratory Investigations"}, {"key": "d9", "ref": "G2.3", "text": "Complete blood count", "gate": false, "components": ["Hgb", "Platelets", "WBC"]}, {"key": "d10", "ref": "G2.3", "text": "Serum creatinine and eGFR — must exceed 90 mL/min/1.73 m²", "gate": false, "components": ["Creatinine", "GFR"]}, {"key": "d11", "ref": "G2.3", "text": "Measured GFR or 24-hour creatinine clearance (only if eGFR borderline)", "gate": false}, {"key": "d12", "ref": "G2.3", "text": "Liver function tests — AST, ALT, ALP, bilirubin, albumin", "gate": false, "components": ["Bilirubin", "INR", "AST", "ALT", "Albumin"]}, {"key": "d13", "ref": "G2.3", "text": "Urinalysis", "gate": false}, {"key": "d14", "ref": "G2.3", "text": "Urine culture", "gate": false}, {"key": "d15", "ref": "G2.3", "text": "24-hour urine protein — must be < 300 mg/24 h", "gate": false}, {"key": "d16", "ref": "G2.3", "text": "Fasting blood glucose", "gate": false}, {"key": "d17", "ref": "G2.3", "text": "HbA1c", "gate": false}, {"key": "d18", "ref": "G2.3", "text": "Oral glucose tolerance test (only if impaired fasting glucose or strong family history)", "gate": false}, {"key": "d19", "ref": "G2.3", "text": "Lipid profile", "gate": false}, {"key": "d20", "ref": "G2.3", "text": "Uric acid, calcium and phosphate", "gate": false, "components": ["Uric acid", "Calcium", "Phosphate"]}, {"key": "d21", "ref": "G2.3", "text": "Coagulation screen", "gate": false, "components": ["INR", "aPTT", "PT"]}, {"key": "d22", "ref": "G2.3", "text": "ABO blood group and Rh typing", "gate": false}, {"key": "d_rh", "ref": "G2.3", "text": "Rhesus (Rh factor)", "gate": false}, {"key": "d24", "ref": "G2.3", "text": "HBsAg and anti-HBc", "gate": false}, {"key": "d25", "ref": "G2.3", "text": "Anti-HCV", "gate": false}, {"key": "d_hiv", "ref": "G2.3", "text": "HIV serology", "gate": false}, {"key": "d26", "ref": "G2.3", "text": "CMV IgG  — required to set the recipient's CMV strategy (§G7.4)", "gate": false}, {"key": "d27", "ref": "G2.3", "text": "EBV IgG  — required to set EBV surveillance (§G8.3)", "gate": false}, {"key": "d_tb", "ref": "G2.3", "text": "Tuberculosis screening by IGRA, with chest radiograph", "gate": false}, {"key": "d30", "ref": "G2.3", "text": "HLA typing — Class I and II", "gate": false}, {"key": "d31", "ref": "G2.3", "text": "Crossmatch — complement-dependent cytotoxicity", "gate": false}, {"key": "d32", "ref": "G2.3", "text": "Crossmatch — flow cytometry", "gate": false}, {"key": "d33", "ref": "G2.3", "text": "Pregnancy test — women of childbearing potential, within 7 days of surgery", "gate": false}, {"group": "C. Radiological and Cardiac Evaluation"}, {"key": "d34", "ref": "G2.4", "text": "CT angiography of the kidneys", "gate": false}, {"key": "d35", "ref": "G2.4", "text": "Renal ultrasound", "gate": false}, {"key": "d36", "ref": "G2.4", "text": "Chest radiograph", "gate": false}, {"key": "d37", "ref": "G2.4", "text": "ECG", "gate": false}, {"key": "d38", "ref": "G2.4", "text": "Echocardiogram (donors > 50 years, or hypertension, murmur or symptoms)", "gate": false}, {"key": "d39", "ref": "G2.4", "text": "Stress testing or coronary angiography (only if clinically indicated)", "gate": false}, {"group": "D. Psychosocial and Mental Health Evaluation"}, {"key": "d_social", "ref": "G2.5", "text": "Seen by social service", "gate": false, "answerType": "yesno"}, {"group": "E. Multidisciplinary Team Review"}, {"key": "d45", "ref": "G2.8", "text": "Transplant nephrologist review — renal risk and projected lifetime ESRD risk documented", "gate": false}, {"key": "d46", "ref": "G2.8", "text": "Transplant surgeon review — anatomical feasibility and side of nephrectomy selected", "gate": false}, {"key": "d47", "ref": "G2.8", "text": "Transplant coordinator — structured education delivered and documented", "gate": false}, {"key": "d48", "ref": "G2.8", "text": "Social worker assessment", "gate": false}, {"key": "d49", "ref": "G2.8", "text": "Anaesthetic assessment and ASA classification", "gate": false}, {"key": "d50", "ref": "G2.8", "text": "Dietitian review (if indicated)", "gate": false}, {"group": "F. Consent, Legal and Ethics"}, {"key": "d52", "ref": "G2.7", "text": "Written informed consent for evaluation and surgery (Arabic + English), witnessed", "gate": false}, {"key": "d56", "ref": "G2.7", "text": "Absence of financial incentive confirmed and documented", "gate": false}], "recipient": [{"group": "A. Referral and Initial Assessment"}, {"key": "r1", "ref": "G4.2", "text": "Medical history — cause of ESRD, dialysis history, comorbidities, transfusions, pregnancies, prior transplants and rejection", "gate": false}, {"key": "r2", "ref": "G4.2", "text": "Physical examination — cardiopulmonary, abdominal, peripheral vascular, dialysis access, BMI", "gate": false}, {"key": "r3", "ref": "G4.2", "text": "Functional status and frailty assessment", "gate": false}, {"key": "r4", "ref": "G4.2", "text": "Adherence history documented — dialysis attendance, medication, clinic attendance", "gate": false}, {"key": "r_preemptive", "ref": "G4.2", "text": "Is this a pre-emptive transplant? (performed before starting dialysis)", "gate": false, "answerType": "yesno"}, {"key": "r5", "ref": "G1.5", "text": "Government-issued identification copy on file", "gate": false, "answerType": "yesno"}, {"group": "B. Laboratory Tests"}, {"key": "r6", "ref": "G4.3", "text": "Complete blood count", "gate": false, "components": ["Hgb", "Platelets", "WBC"]}, {"key": "r7", "ref": "G4.3", "text": "Electrolytes, urea and creatinine", "gate": false, "components": ["Na", "K", "Cl", "Ca", "PO4", "Urea", "Creatinine", "GFR"]}, {"key": "r8", "ref": "G4.3", "text": "Calcium, phosphate and PTH", "gate": false}, {"key": "r9", "ref": "G4.3", "text": "Liver function tests and albumin", "gate": false, "components": ["Bilirubin", "INR", "AST", "ALT", "Albumin"]}, {"key": "r10", "ref": "G4.3", "text": "Fasting glucose", "gate": false}, {"key": "r11", "ref": "G4.3", "text": "HbA1c", "gate": false}, {"key": "r12", "ref": "G4.3", "text": "Lipid profile", "gate": false}, {"key": "r13", "ref": "G4.3", "text": "Coagulation screen", "gate": false, "components": ["INR", "aPTT", "PT"]}, {"key": "r14", "ref": "G4.3", "text": "Thrombophilia screen (only if history of access thrombosis)", "gate": false}, {"key": "r15", "ref": "G4.3", "text": "HIV serology", "gate": false}, {"key": "r16", "ref": "G4.3", "text": "HBsAg, anti-HBs and anti-HBc", "gate": false}, {"key": "r17", "ref": "G4.3", "text": "Anti-HCV", "gate": false}, {"key": "r18", "ref": "G4.3", "text": "CMV IgG  — required to set the CMV prophylaxis strategy (§G7.4)", "gate": false}, {"key": "r19", "ref": "G4.3", "text": "EBV IgG  — required to set EBV surveillance (§G8.3)", "gate": false}, {"key": "r20", "ref": "G4.3", "text": "VZV IgG", "gate": false}, {"key": "r21", "ref": "G4.3", "text": "Syphilis serology", "gate": false}, {"key": "r22", "ref": "G4.3", "text": "Tuberculosis screening by IGRA, with chest radiograph", "gate": false}, {"key": "r23", "ref": "G4.3", "text": "ABO blood group and Rh typing", "gate": false}, {"key": "r_rh", "ref": "G4.3", "text": "Rhesus (Rh factor)", "gate": false}, {"key": "r24", "ref": "G4.3", "text": "HLA typing — Class I and II", "gate": false}, {"key": "r25", "ref": "G4.3", "text": "Antibody screen and cPRA — sensitisation quantified, unacceptable antigens listed", "gate": false}, {"key": "r26", "ref": "G4.3", "text": "Crossmatch — CDC and flow cytometry", "gate": false}, {"key": "r91", "ref": "G4.3", "text": "Donor-specific antibody (DSA)", "gate": false}, {"key": "r27", "ref": "G4.3", "text": "Urinalysis and urine culture (if residual urine output)", "gate": false}, {"group": "C. Cardiovascular and Pulmonary Assessment"}, {"key": "r28", "ref": "G4.4", "text": "Chest radiograph", "gate": false}, {"key": "r29", "ref": "G4.4", "text": "ECG", "gate": false}, {"key": "r30", "ref": "G4.4", "text": "Echocardiogram — EF, valves, pulmonary pressures, LVH", "gate": false}, {"key": "r31", "ref": "G4.4", "text": "Non-invasive stress testing (diabetes, age > 50, smoking, known CAD, or ≥ 2 risk factors)", "gate": false}, {"key": "r32", "ref": "G4.4", "text": "Coronary angiography (if stress test positive/equivocal or symptoms)", "gate": false}, {"key": "r33", "ref": "G4.4", "text": "Pulmonary function tests (significant smoking history or chronic lung disease)", "gate": false}, {"group": "D. Imaging and Surgical Planning"}, {"key": "r34", "ref": "G4.5", "text": "Abdominal ultrasound", "gate": false}, {"key": "r35", "ref": "G4.5", "text": "Non-contrast CT of abdomen and pelvis — iliac calcification and pelvic anatomy", "gate": false}, {"key": "r36", "ref": "G4.5", "text": "Doppler of iliac vessels — anastomosis site planned", "gate": false}, {"key": "r37", "ref": "G4.5", "text": "Renal ultrasound of native kidneys", "gate": false}, {"key": "r38", "ref": "G4.5", "text": "Urological assessment — urodynamics or VCUG (if bladder dysfunction or long-standing anuria)", "gate": false}, {"group": "E. Malignancy Screening"}, {"key": "r39", "ref": "G4.6", "text": "Colonoscopy (age ≥ 50, or earlier with family history or symptoms)", "gate": false}, {"key": "r40", "ref": "G4.6", "text": "Cervical cytology — women, per national policy", "gate": false}, {"key": "r41", "ref": "G4.6", "text": "Mammography — women ≥ 40 years, or per national policy", "gate": false}, {"key": "r42", "ref": "G4.6", "text": "Prostate-specific antigen — men ≥ 50 years, after discussion", "gate": false}, {"key": "r43", "ref": "G4.6", "text": "Baseline dermatological examination", "gate": false}, {"key": "r44", "ref": "G4.6", "text": "Oncology clearance and waiting period documented (if prior malignancy)", "gate": false}, {"group": "F. Infection Review and Immunisation"}, {"key": "r45", "ref": "G4.7", "text": "Latent or active infection identified and treated — TB, hepatitis, access infection, chronic ulcers", "gate": false}, {"key": "r46", "ref": "G4.7", "text": "Dental evaluation and formal dental clearance", "gate": false}, {"key": "r47", "ref": "G7.8", "text": "Hepatitis B vaccination course complete — anti-HBs titre checked 4–8 weeks after", "gate": false}, {"key": "r48", "ref": "G7.8", "text": "Influenza vaccination (inactivated)", "gate": false}, {"key": "r49", "ref": "G7.8", "text": "Pneumococcal vaccination", "gate": false}, {"key": "r50", "ref": "G7.8", "text": "COVID-19 primary course complete", "gate": false}, {"key": "r51", "ref": "G7.8", "text": "Tetanus / diphtheria / pertussis booster", "gate": false}, {"key": "r52", "ref": "G7.8", "text": "HPV vaccination (eligible age groups)", "gate": false}, {"key": "r53", "ref": "G7.8", "text": "LIVE vaccines given ≥ 4 weeks pre-transplant — MMR, varicella (contraindicated after transplant)", "gate": false}, {"key": "r54", "ref": "G7.8", "text": "Recombinant zoster vaccine", "gate": false}, {"key": "r55", "ref": "G7.8", "text": "Household contacts and caregivers vaccinated", "gate": false}, {"key": "r56", "ref": "G7.8", "text": "Vaccination record entered in the transplant record and copied to the patient", "gate": false}, {"group": "G. Psychosocial and Financial Evaluation"}, {"key": "r_social", "ref": "G4.8", "text": "Seen by social service", "gate": false, "answerType": "yesno"}, {"group": "H. Consent and Committee"}, {"key": "r62", "ref": "G4.10", "text": "Written informed consent (Arabic + English), signed and witnessed", "gate": false}, {"key": "r63", "ref": "G5.2", "text": "Immunological risk category assigned (standard / high / very high) and recorded in the chart", "gate": false}, {"key": "r64", "ref": "G4.10", "text": "Written evaluation summary submitted to the Multidisciplinary Transplant Committee", "gate": false}, {"key": "r66", "ref": "G4.10", "text": "Decision communicated to the patient in person and documented", "gate": false}, {"key": "r67", "ref": "G4.10", "text": "Annual re-evaluation completed (if waiting longer than 12 months)", "gate": false}], "recipVisits": [{"section": "Clinic Visits (§G8.2) — weeks 1–4 require 2–3 visits per week; the rows below are the minimum milestones"}, {"key": "rv1", "label": "Day 3 after discharge", "offset": 3, "grace": 2, "tests": "Creatinine, electrolytes, magnesium, CBC, glucose, tacrolimus trough; weight, BP, urine output, wound"}, {"key": "rv2", "label": "Day 7", "offset": 7, "grace": 2, "tests": "As above"}, {"key": "rv3", "label": "Day 10", "offset": 10, "grace": 2, "tests": "As above"}, {"key": "rv4", "label": "Day 14", "offset": 14, "grace": 3, "tests": "As above"}, {"key": "rv5", "label": "Day 21", "offset": 21, "grace": 3, "tests": "As above"}, {"key": "rv6", "label": "Day 28", "offset": 28, "grace": 3, "tests": "As above; ureteric stent removal due 2–4 weeks (§G7.2)"}, {"key": "rv7", "label": "Week 6", "offset": 42, "grace": 7, "tests": "As above; add urinalysis and urine protein-to-creatinine ratio"}, {"key": "rv8", "label": "Week 8", "offset": 56, "grace": 7, "tests": "As above"}, {"key": "rv9", "label": "Month 3", "offset": 91, "grace": 10, "tests": "Add LFTs, calcium, phosphate, uric acid; DSA; allograft Doppler ultrasound; protocol biopsy if high risk"}, {"key": "rv10", "label": "Month 4", "offset": 121, "grace": 14, "tests": "Routine panel + tacrolimus trough"}, {"key": "rv11", "label": "Month 5", "offset": 152, "grace": 14, "tests": "Routine panel + tacrolimus trough"}, {"key": "rv12", "label": "Month 6", "offset": 182, "grace": 14, "tests": "Add HbA1c and lipid profile; DSA; end of PJP prophylaxis review; CMV surveillance if D+/R−"}, {"key": "rv13", "label": "Month 8", "offset": 243, "grace": 21, "tests": "Routine panel + tacrolimus trough"}, {"key": "rv14", "label": "Month 10", "offset": 304, "grace": 21, "tests": "Routine panel + tacrolimus trough"}, {"key": "rv15", "label": "Month 12", "offset": 365, "grace": 21, "tests": "DSA; UPCR; annual comprehensive review (§G8.5); protocol biopsy if high risk"}, {"key": "rv16", "label": "Month 15", "offset": 456, "grace": 30, "tests": "Routine panel + tacrolimus trough"}, {"key": "rv17", "label": "Month 18", "offset": 547, "grace": 30, "tests": "Routine panel + tacrolimus trough"}, {"key": "rv18", "label": "Month 21", "offset": 638, "grace": 30, "tests": "Routine panel + tacrolimus trough"}, {"key": "rv19", "label": "Month 24", "offset": 730, "grace": 30, "tests": "DSA (annual); end of BK surveillance; annual comprehensive review"}, {"key": "rv20", "label": "Month 30", "offset": 913, "grace": 45, "tests": "Routine panel"}, {"key": "rv21", "label": "Year 3", "offset": 1095, "grace": 45, "tests": "DSA (annual); annual comprehensive review; bone density (2-yearly)"}, {"key": "rv22", "label": "Year 4", "offset": 1460, "grace": 60, "tests": "DSA (annual); annual comprehensive review"}, {"key": "rv23", "label": "Year 5", "offset": 1826, "grace": 60, "tests": "DSA (annual); annual comprehensive review; bone density (2-yearly)"}, {"key": "rv24", "label": "Year 6", "offset": 2191, "grace": 60, "tests": "Annual review — minimum every 6 months for life thereafter"}, {"key": "rv25", "label": "Year 7", "offset": 2556, "grace": 60, "tests": "Annual review"}, {"key": "rv26", "label": "Year 8", "offset": 2922, "grace": 60, "tests": "Annual review"}, {"key": "rv27", "label": "Year 9", "offset": 3287, "grace": 60, "tests": "Annual review"}, {"key": "rv28", "label": "Year 10", "offset": 3652, "grace": 60, "tests": "Annual review"}, {"section": "Scheduled Surveillance Tests (§G8.3) — record the date each is performed"}, {"key": "rv29", "label": "DSA — month 3", "offset": 91, "grace": 14, "tests": "Donor-specific antibody"}, {"key": "rv30", "label": "DSA — month 6", "offset": 182, "grace": 14, "tests": "Donor-specific antibody"}, {"key": "rv31", "label": "DSA — month 12", "offset": 365, "grace": 21, "tests": "Donor-specific antibody, then annually"}, {"key": "rv32", "label": "BK PCR — month 1", "offset": 30, "grace": 7, "tests": "Plasma BK virus PCR (monthly to month 6)"}, {"key": "rv33", "label": "BK PCR — month 2", "offset": 61, "grace": 7, "tests": "Plasma BK virus PCR"}, {"key": "rv34", "label": "BK PCR — month 3", "offset": 91, "grace": 7, "tests": "Plasma BK virus PCR"}, {"key": "rv35", "label": "BK PCR — month 4", "offset": 121, "grace": 7, "tests": "Plasma BK virus PCR"}, {"key": "rv36", "label": "BK PCR — month 5", "offset": 152, "grace": 7, "tests": "Plasma BK virus PCR"}, {"key": "rv37", "label": "BK PCR — month 6", "offset": 182, "grace": 7, "tests": "Plasma BK virus PCR"}, {"key": "rv38", "label": "BK PCR — month 9", "offset": 273, "grace": 14, "tests": "Plasma BK virus PCR (3-monthly to month 24)"}, {"key": "rv39", "label": "BK PCR — month 12", "offset": 365, "grace": 14, "tests": "Plasma BK virus PCR"}, {"key": "rv40", "label": "BK PCR — month 15", "offset": 456, "grace": 14, "tests": "Plasma BK virus PCR"}, {"key": "rv41", "label": "BK PCR — month 18", "offset": 547, "grace": 14, "tests": "Plasma BK virus PCR"}, {"key": "rv42", "label": "BK PCR — month 21", "offset": 638, "grace": 14, "tests": "Plasma BK virus PCR"}, {"key": "rv43", "label": "BK PCR — month 24", "offset": 730, "grace": 14, "tests": "Plasma BK virus PCR — surveillance ends"}, {"key": "rv44", "label": "CMV — end of prophylaxis review", "offset": 182, "grace": 14, "tests": "D+/R−: stop valganciclovir at 6 months and begin 1–2 weekly PCR for 3 months"}, {"key": "rv45", "label": "CMV PCR surveillance complete", "offset": 273, "grace": 21, "tests": "D+/R−: 3 months of post-prophylaxis PCR completed"}, {"key": "rv46", "label": "EBV DNA — if D+/R− only", "offset": 30, "grace": 7, "tests": "Monthly to month 6, then 3-monthly to month 12 (§G8.3)"}, {"key": "rv47", "label": "UPCR — month 3", "offset": 91, "grace": 14, "tests": "Urine protein-to-creatinine ratio"}, {"key": "rv48", "label": "UPCR — month 6", "offset": 182, "grace": 14, "tests": "Urine protein-to-creatinine ratio"}, {"key": "rv49", "label": "UPCR — month 9", "offset": 273, "grace": 14, "tests": "Urine protein-to-creatinine ratio"}, {"key": "rv50", "label": "UPCR — month 12", "offset": 365, "grace": 14, "tests": "Urine protein-to-creatinine ratio, then annually"}, {"key": "rv51", "label": "Annual comprehensive review — year 1", "offset": 365, "grace": 30, "tests": "Cardiovascular risk, bone health, cancer screening, vaccination, dental, psychosocial (§G8.5)"}, {"key": "rv52", "label": "Annual comprehensive review — year 2", "offset": 730, "grace": 30, "tests": "As §G8.5"}, {"key": "rv53", "label": "Annual comprehensive review — year 3", "offset": 1095, "grace": 30, "tests": "As §G8.5"}, {"key": "rv54", "label": "Annual comprehensive review — year 4", "offset": 1460, "grace": 30, "tests": "As §G8.5"}, {"key": "rv55", "label": "Annual comprehensive review — year 5", "offset": 1826, "grace": 30, "tests": "As §G8.5"}], "donorVisits": [{"key": "dv1", "label": "3–7 days after discharge", "offset": 5, "grace": 4, "tests": "Wound review, pain, return of function — creatinine, CBC, electrolytes"}, {"key": "dv2", "label": "1 month", "offset": 30, "grace": 10, "tests": "Recovery, return-to-work planning, psychological wellbeing — creatinine/eGFR, urinalysis, BP"}, {"key": "dv3", "label": "3 months", "offset": 91, "grace": 14, "tests": "Creatinine/eGFR, UPCR, blood pressure, weight"}, {"key": "dv4", "label": "6 months", "offset": 182, "grace": 21, "tests": "Creatinine/eGFR, urinalysis, blood pressure"}, {"key": "dv5", "label": "12 months", "offset": 365, "grace": 30, "tests": "Creatinine/eGFR, UPCR, fasting glucose, lipids, blood pressure, BMI"}, {"key": "dv6", "label": "Year 2", "offset": 730, "grace": 60, "tests": "Annual: creatinine/eGFR, UPCR, BP, weight, fasting glucose"}, {"key": "dv7", "label": "Year 3", "offset": 1095, "grace": 60, "tests": "Annual health check"}, {"key": "dv8", "label": "Year 4", "offset": 1460, "grace": 60, "tests": "Annual health check"}, {"key": "dv9", "label": "Year 5", "offset": 1826, "grace": 60, "tests": "Annual health check"}, {"key": "dv10", "label": "Year 6", "offset": 2191, "grace": 60, "tests": "Annual health check"}, {"key": "dv11", "label": "Year 7", "offset": 2556, "grace": 60, "tests": "Annual health check"}, {"key": "dv12", "label": "Year 8", "offset": 2922, "grace": 60, "tests": "Annual health check"}, {"key": "dv13", "label": "Year 9", "offset": 3287, "grace": 60, "tests": "Annual health check"}, {"key": "dv14", "label": "Year 10", "offset": 3652, "grace": 60, "tests": "Annual health check"}, {"key": "dv15", "label": "Year 11", "offset": 4017, "grace": 60, "tests": "Annual health check"}, {"key": "dv16", "label": "Year 12", "offset": 4383, "grace": 60, "tests": "Annual health check"}, {"key": "dv17", "label": "Year 13", "offset": 4748, "grace": 60, "tests": "Annual health check"}, {"key": "dv18", "label": "Year 14", "offset": 5113, "grace": 60, "tests": "Annual health check"}, {"key": "dv19", "label": "Year 15", "offset": 5478, "grace": 60, "tests": "Annual health check — follow-up continues for life"}], "recipCols": ["Creatinine / eGFR", "Tacrolimus trough"], "donorCols": ["Creatinine / eGFR", "UPCR", "Blood pressure", "Weight"]};
+window.__DATA__ = {"donor": [{"group": "A. Referral, Eligibility and Legal Screening"}, {"key": "d1", "ref": "G1.2", "text": "Donor is an adult (≥ 18 years) and mental capacity confirmed", "gate": false, "answerType": "yesno"}, {"key": "d2", "ref": "G1.2", "text": "Relationship to recipient documented (relative to 4th degree) with supporting documents", "gate": false, "answerType": "yesno"}, {"key": "d3", "ref": "G1.5", "text": "Government-issued identification copy on file (donor and recipient)", "gate": false, "answerType": "yesno"}, {"key": "d5", "ref": "G2.2", "text": "Initial medical history taken (chronic illness, medicines, surgery, obstetric, family history)", "gate": false}, {"key": "d6", "ref": "G2.2", "text": "Physical examination completed including BMI", "gate": false}, {"key": "d7", "ref": "G2.2", "text": "Blood pressure recorded on at least two separate occasions", "gate": false}, {"key": "d8", "ref": "G2.2", "text": "Screening contraindications excluded (diabetes, uncontrolled HTN, kidney disease, malignancy, psychiatric illness)", "gate": false}, {"group": "B. Laboratory Investigations"}, {"key": "d9", "ref": "G2.3", "text": "Complete blood count", "gate": false, "components": ["Hgb", "Platelets", "WBC"]}, {"key": "d10", "ref": "G2.3", "text": "Serum creatinine and eGFR — must exceed 90 mL/min/1.73 m²", "gate": false, "components": ["Creatinine", "GFR"]}, {"key": "d_elec", "ref": "G2.3", "text": "Serum electrolytes — potassium, sodium, magnesium", "gate": false, "components": ["K", "Na", "Magnesium"]}, {"key": "d11", "ref": "G2.3", "text": "Measured GFR or 24-hour creatinine clearance (only if eGFR borderline)", "gate": false}, {"key": "d12", "ref": "G2.3", "text": "Liver function tests — AST, ALT, ALP, bilirubin, albumin", "gate": false, "components": ["Bilirubin", "INR", "AST", "ALT", "Albumin"]}, {"key": "d13", "ref": "G2.3", "text": "Urinalysis", "gate": false}, {"key": "d14", "ref": "G2.3", "text": "Urine culture", "gate": false}, {"key": "d15", "ref": "G2.3", "text": "24-hour urine protein — must be < 300 mg/24 h", "gate": false}, {"key": "d16", "ref": "G2.3", "text": "Fasting blood glucose", "gate": false}, {"key": "d17", "ref": "G2.3", "text": "HbA1c", "gate": false}, {"key": "d18", "ref": "G2.3", "text": "Oral glucose tolerance test (only if impaired fasting glucose or strong family history)", "gate": false}, {"key": "d19", "ref": "G2.3", "text": "Lipid profile", "gate": false}, {"key": "d20", "ref": "G2.3", "text": "Uric acid, calcium and phosphate", "gate": false, "components": ["Uric acid", "Calcium", "Phosphate"]}, {"key": "d21", "ref": "G2.3", "text": "Coagulation screen", "gate": false, "components": ["INR", "aPTT", "PT"]}, {"key": "d22", "ref": "G2.3", "text": "ABO blood group and Rh typing", "gate": false}, {"key": "d_rh", "ref": "G2.3", "text": "Rhesus (Rh factor)", "gate": false}, {"key": "d24", "ref": "G2.3", "text": "HBsAg and anti-HBc", "gate": false}, {"key": "d25", "ref": "G2.3", "text": "Anti-HCV", "gate": false}, {"key": "d_hiv", "ref": "G2.3", "text": "HIV serology", "gate": false}, {"key": "d26", "ref": "G2.3", "text": "CMV IgG  — required to set the recipient's CMV strategy (§G7.4)", "gate": false}, {"key": "d27", "ref": "G2.3", "text": "EBV IgG  — required to set EBV surveillance (§G8.3)", "gate": false}, {"key": "d_tb", "ref": "G2.3", "text": "Tuberculosis screening by IGRA, with chest radiograph", "gate": false}, {"key": "d30", "ref": "G2.3", "text": "HLA typing — Class I and II", "gate": false}, {"key": "d31", "ref": "G2.3", "text": "Crossmatch — complement-dependent cytotoxicity", "gate": false}, {"key": "d32", "ref": "G2.3", "text": "Crossmatch — flow cytometry", "gate": false}, {"key": "d33", "ref": "G2.3", "text": "Pregnancy test — women of childbearing potential, within 7 days of surgery", "gate": false}, {"group": "C. Radiological and Cardiac Evaluation"}, {"key": "d34", "ref": "G2.4", "text": "CT angiography of the kidneys", "gate": false}, {"key": "d35", "ref": "G2.4", "text": "Renal ultrasound", "gate": false}, {"key": "d36", "ref": "G2.4", "text": "Chest radiograph", "gate": false}, {"key": "d37", "ref": "G2.4", "text": "ECG", "gate": false}, {"key": "d38", "ref": "G2.4", "text": "Echocardiogram (donors > 50 years, or hypertension, murmur or symptoms)", "gate": false}, {"key": "d39", "ref": "G2.4", "text": "Stress testing or coronary angiography (only if clinically indicated)", "gate": false}, {"group": "D. Psychosocial and Mental Health Evaluation"}, {"key": "d_social", "ref": "G2.5", "text": "Seen by social service", "gate": false, "answerType": "yesno"}, {"group": "E. Multidisciplinary Team Review"}, {"key": "d45", "ref": "G2.8", "text": "Transplant nephrologist review — renal risk and projected lifetime ESRD risk documented", "gate": false}, {"key": "d46", "ref": "G2.8", "text": "Transplant surgeon review — anatomical feasibility and side of nephrectomy selected", "gate": false}, {"key": "d47", "ref": "G2.8", "text": "Transplant coordinator — structured education delivered and documented", "gate": false}, {"key": "d48", "ref": "G2.8", "text": "Social worker assessment", "gate": false}, {"key": "d49", "ref": "G2.8", "text": "Anaesthetic assessment and ASA classification", "gate": false}, {"key": "d50", "ref": "G2.8", "text": "Dietitian review (if indicated)", "gate": false}, {"group": "F. Consent, Legal and Ethics"}, {"key": "d52", "ref": "G2.7", "text": "Written informed consent for evaluation and surgery (Arabic + English), witnessed", "gate": false}, {"key": "d56", "ref": "G2.7", "text": "Absence of financial incentive confirmed and documented", "gate": false}], "recipient": [{"group": "A. Referral and Initial Assessment"}, {"key": "r1", "ref": "G4.2", "text": "Medical history — cause of ESRD, dialysis history, comorbidities, transfusions, pregnancies, prior transplants and rejection", "gate": false}, {"key": "r2", "ref": "G4.2", "text": "Physical examination — cardiopulmonary, abdominal, peripheral vascular, dialysis access, BMI", "gate": false}, {"key": "r3", "ref": "G4.2", "text": "Functional status and frailty assessment", "gate": false}, {"key": "r4", "ref": "G4.2", "text": "Adherence history documented — dialysis attendance, medication, clinic attendance", "gate": false}, {"key": "r_preemptive", "ref": "G4.2", "text": "Is this a pre-emptive transplant? (performed before starting dialysis)", "gate": false, "answerType": "yesno"}, {"key": "r5", "ref": "G1.5", "text": "Government-issued identification copy on file", "gate": false, "answerType": "yesno"}, {"group": "B. Laboratory Tests"}, {"key": "r6", "ref": "G4.3", "text": "Complete blood count", "gate": false, "components": ["Hgb", "Platelets", "WBC"]}, {"key": "r7", "ref": "G4.3", "text": "Electrolytes, urea and creatinine", "gate": false, "components": ["Na", "K", "Cl", "Ca", "PO4", "Urea", "Creatinine", "GFR"]}, {"key": "r8", "ref": "G4.3", "text": "Calcium, phosphate and PTH", "gate": false}, {"key": "r9", "ref": "G4.3", "text": "Liver function tests and albumin", "gate": false, "components": ["Bilirubin", "INR", "AST", "ALT", "Albumin"]}, {"key": "r10", "ref": "G4.3", "text": "Fasting glucose", "gate": false}, {"key": "r11", "ref": "G4.3", "text": "HbA1c", "gate": false}, {"key": "r12", "ref": "G4.3", "text": "Lipid profile", "gate": false}, {"key": "r13", "ref": "G4.3", "text": "Coagulation screen", "gate": false, "components": ["INR", "aPTT", "PT"]}, {"key": "r14", "ref": "G4.3", "text": "Thrombophilia screen (only if history of access thrombosis)", "gate": false}, {"key": "r15", "ref": "G4.3", "text": "HIV serology", "gate": false}, {"key": "r16", "ref": "G4.3", "text": "HBsAg, anti-HBs and anti-HBc", "gate": false}, {"key": "r17", "ref": "G4.3", "text": "Anti-HCV", "gate": false}, {"key": "r18", "ref": "G4.3", "text": "CMV IgG  — required to set the CMV prophylaxis strategy (§G7.4)", "gate": false}, {"key": "r19", "ref": "G4.3", "text": "EBV IgG  — required to set EBV surveillance (§G8.3)", "gate": false}, {"key": "r20", "ref": "G4.3", "text": "VZV IgG", "gate": false}, {"key": "r21", "ref": "G4.3", "text": "Syphilis serology", "gate": false}, {"key": "r22", "ref": "G4.3", "text": "Tuberculosis screening by IGRA, with chest radiograph", "gate": false}, {"key": "r23", "ref": "G4.3", "text": "ABO blood group and Rh typing", "gate": false}, {"key": "r_rh", "ref": "G4.3", "text": "Rhesus (Rh factor)", "gate": false}, {"key": "r24", "ref": "G4.3", "text": "HLA typing — Class I and II", "gate": false}, {"key": "r25", "ref": "G4.3", "text": "Antibody screen and cPRA — sensitisation quantified, unacceptable antigens listed", "gate": false}, {"key": "r26", "ref": "G4.3", "text": "Crossmatch — CDC and flow cytometry", "gate": false}, {"key": "r91", "ref": "G4.3", "text": "Donor-specific antibody (DSA)", "gate": false}, {"key": "r27", "ref": "G4.3", "text": "Urinalysis and urine culture (if residual urine output)", "gate": false}, {"group": "C. Cardiovascular and Pulmonary Assessment"}, {"key": "r28", "ref": "G4.4", "text": "Chest radiograph", "gate": false}, {"key": "r29", "ref": "G4.4", "text": "ECG", "gate": false}, {"key": "r30", "ref": "G4.4", "text": "Echocardiogram — EF, valves, pulmonary pressures, LVH", "gate": false}, {"key": "r31", "ref": "G4.4", "text": "Non-invasive stress testing (diabetes, age > 50, smoking, known CAD, or ≥ 2 risk factors)", "gate": false}, {"key": "r32", "ref": "G4.4", "text": "Coronary angiography (if stress test positive/equivocal or symptoms)", "gate": false}, {"key": "r33", "ref": "G4.4", "text": "Pulmonary function tests (significant smoking history or chronic lung disease)", "gate": false}, {"group": "D. Imaging and Surgical Planning"}, {"key": "r34", "ref": "G4.5", "text": "Abdominal ultrasound", "gate": false}, {"key": "r35", "ref": "G4.5", "text": "Non-contrast CT of abdomen and pelvis — iliac calcification and pelvic anatomy", "gate": false}, {"key": "r36", "ref": "G4.5", "text": "Doppler of iliac vessels — anastomosis site planned", "gate": false}, {"key": "r37", "ref": "G4.5", "text": "Renal ultrasound of native kidneys", "gate": false}, {"key": "r38", "ref": "G4.5", "text": "Urological assessment — urodynamics or VCUG (if bladder dysfunction or long-standing anuria)", "gate": false}, {"group": "E. Malignancy Screening"}, {"key": "r39", "ref": "G4.6", "text": "Colonoscopy (age ≥ 50, or earlier with family history or symptoms)", "gate": false}, {"key": "r40", "ref": "G4.6", "text": "Cervical cytology — women, per national policy", "gate": false}, {"key": "r41", "ref": "G4.6", "text": "Mammography — women ≥ 40 years, or per national policy", "gate": false}, {"key": "r42", "ref": "G4.6", "text": "Prostate-specific antigen — men ≥ 50 years, after discussion", "gate": false}, {"key": "r43", "ref": "G4.6", "text": "Baseline dermatological examination", "gate": false}, {"key": "r44", "ref": "G4.6", "text": "Oncology clearance and waiting period documented (if prior malignancy)", "gate": false}, {"group": "F. Infection Review and Immunisation"}, {"key": "r45", "ref": "G4.7", "text": "Latent or active infection identified and treated — TB, hepatitis, access infection, chronic ulcers", "gate": false}, {"key": "r46", "ref": "G4.7", "text": "Dental evaluation and formal dental clearance", "gate": false}, {"key": "r47", "ref": "G7.8", "text": "Hepatitis B vaccination course complete — anti-HBs titre checked 4–8 weeks after", "gate": false}, {"key": "r48", "ref": "G7.8", "text": "Influenza vaccination (inactivated)", "gate": false}, {"key": "r49", "ref": "G7.8", "text": "Pneumococcal vaccination", "gate": false}, {"key": "r50", "ref": "G7.8", "text": "COVID-19 primary course complete", "gate": false}, {"key": "r51", "ref": "G7.8", "text": "Tetanus / diphtheria / pertussis booster", "gate": false}, {"key": "r52", "ref": "G7.8", "text": "HPV vaccination (eligible age groups)", "gate": false}, {"key": "r53", "ref": "G7.8", "text": "LIVE vaccines given ≥ 4 weeks pre-transplant — MMR, varicella (contraindicated after transplant)", "gate": false}, {"key": "r54", "ref": "G7.8", "text": "Recombinant zoster vaccine", "gate": false}, {"key": "r55", "ref": "G7.8", "text": "Household contacts and caregivers vaccinated", "gate": false}, {"key": "r56", "ref": "G7.8", "text": "Vaccination record entered in the transplant record and copied to the patient", "gate": false}, {"group": "G. Psychosocial and Financial Evaluation"}, {"key": "r_social", "ref": "G4.8", "text": "Seen by social service", "gate": false, "answerType": "yesno"}, {"group": "H. Consent and Committee"}, {"key": "r62", "ref": "G4.10", "text": "Written informed consent (Arabic + English), signed and witnessed", "gate": false}, {"key": "r63", "ref": "G5.2", "text": "Immunological risk category assigned (standard / high / very high) and recorded in the chart", "gate": false}, {"key": "r64", "ref": "G4.10", "text": "Written evaluation summary submitted to the Multidisciplinary Transplant Committee", "gate": false}, {"key": "r66", "ref": "G4.10", "text": "Decision communicated to the patient in person and documented", "gate": false}, {"key": "r67", "ref": "G4.10", "text": "Annual re-evaluation completed (if waiting longer than 12 months)", "gate": false}], "recipVisits": [{"section": "Clinic Visits (§G8.2) — weeks 1–4 require 2–3 visits per week; the rows below are the minimum milestones"}, {"key": "rv1", "label": "Day 3 after discharge", "offset": 3, "grace": 2, "tests": "Creatinine, electrolytes, magnesium, CBC, glucose, tacrolimus trough; weight, BP, urine output, wound"}, {"key": "rv2", "label": "Day 7", "offset": 7, "grace": 2, "tests": "As above"}, {"key": "rv3", "label": "Day 10", "offset": 10, "grace": 2, "tests": "As above"}, {"key": "rv4", "label": "Day 14", "offset": 14, "grace": 3, "tests": "As above"}, {"key": "rv5", "label": "Day 21", "offset": 21, "grace": 3, "tests": "As above"}, {"key": "rv6", "label": "Day 28", "offset": 28, "grace": 3, "tests": "As above; ureteric stent removal due 2–4 weeks (§G7.2)"}, {"key": "rv7", "label": "Week 6", "offset": 42, "grace": 7, "tests": "As above; add urinalysis and urine protein-to-creatinine ratio"}, {"key": "rv8", "label": "Week 8", "offset": 56, "grace": 7, "tests": "As above"}, {"key": "rv9", "label": "Month 3", "offset": 91, "grace": 10, "tests": "Add LFTs, calcium, phosphate, uric acid; DSA; allograft Doppler ultrasound; protocol biopsy if high risk"}, {"key": "rv10", "label": "Month 4", "offset": 121, "grace": 14, "tests": "Routine panel + tacrolimus trough"}, {"key": "rv11", "label": "Month 5", "offset": 152, "grace": 14, "tests": "Routine panel + tacrolimus trough"}, {"key": "rv12", "label": "Month 6", "offset": 182, "grace": 14, "tests": "Add HbA1c and lipid profile; DSA; end of PJP prophylaxis review; CMV surveillance if D+/R−"}, {"key": "rv13", "label": "Month 8", "offset": 243, "grace": 21, "tests": "Routine panel + tacrolimus trough"}, {"key": "rv14", "label": "Month 10", "offset": 304, "grace": 21, "tests": "Routine panel + tacrolimus trough"}, {"key": "rv15", "label": "Month 12", "offset": 365, "grace": 21, "tests": "DSA; UPCR; annual comprehensive review (§G8.5); protocol biopsy if high risk"}, {"key": "rv16", "label": "Month 15", "offset": 456, "grace": 30, "tests": "Routine panel + tacrolimus trough"}, {"key": "rv17", "label": "Month 18", "offset": 547, "grace": 30, "tests": "Routine panel + tacrolimus trough"}, {"key": "rv18", "label": "Month 21", "offset": 638, "grace": 30, "tests": "Routine panel + tacrolimus trough"}, {"key": "rv19", "label": "Month 24", "offset": 730, "grace": 30, "tests": "DSA (annual); end of BK surveillance; annual comprehensive review"}, {"key": "rv20", "label": "Month 30", "offset": 913, "grace": 45, "tests": "Routine panel"}, {"key": "rv21", "label": "Year 3", "offset": 1095, "grace": 45, "tests": "DSA (annual); annual comprehensive review; bone density (2-yearly)"}, {"key": "rv22", "label": "Year 4", "offset": 1460, "grace": 60, "tests": "DSA (annual); annual comprehensive review"}, {"key": "rv23", "label": "Year 5", "offset": 1826, "grace": 60, "tests": "DSA (annual); annual comprehensive review; bone density (2-yearly)"}, {"key": "rv24", "label": "Year 6", "offset": 2191, "grace": 60, "tests": "Annual review — minimum every 6 months for life thereafter"}, {"key": "rv25", "label": "Year 7", "offset": 2556, "grace": 60, "tests": "Annual review"}, {"key": "rv26", "label": "Year 8", "offset": 2922, "grace": 60, "tests": "Annual review"}, {"key": "rv27", "label": "Year 9", "offset": 3287, "grace": 60, "tests": "Annual review"}, {"key": "rv28", "label": "Year 10", "offset": 3652, "grace": 60, "tests": "Annual review"}, {"section": "Scheduled Surveillance Tests (§G8.3) — record the date each is performed"}, {"key": "rv29", "label": "DSA — month 3", "offset": 91, "grace": 14, "tests": "Donor-specific antibody"}, {"key": "rv30", "label": "DSA — month 6", "offset": 182, "grace": 14, "tests": "Donor-specific antibody"}, {"key": "rv31", "label": "DSA — month 12", "offset": 365, "grace": 21, "tests": "Donor-specific antibody, then annually"}, {"key": "rv32", "label": "BK PCR — month 1", "offset": 30, "grace": 7, "tests": "Plasma BK virus PCR (monthly to month 6)"}, {"key": "rv33", "label": "BK PCR — month 2", "offset": 61, "grace": 7, "tests": "Plasma BK virus PCR"}, {"key": "rv34", "label": "BK PCR — month 3", "offset": 91, "grace": 7, "tests": "Plasma BK virus PCR"}, {"key": "rv35", "label": "BK PCR — month 4", "offset": 121, "grace": 7, "tests": "Plasma BK virus PCR"}, {"key": "rv36", "label": "BK PCR — month 5", "offset": 152, "grace": 7, "tests": "Plasma BK virus PCR"}, {"key": "rv37", "label": "BK PCR — month 6", "offset": 182, "grace": 7, "tests": "Plasma BK virus PCR"}, {"key": "rv38", "label": "BK PCR — month 9", "offset": 273, "grace": 14, "tests": "Plasma BK virus PCR (3-monthly to month 24)"}, {"key": "rv39", "label": "BK PCR — month 12", "offset": 365, "grace": 14, "tests": "Plasma BK virus PCR"}, {"key": "rv40", "label": "BK PCR — month 15", "offset": 456, "grace": 14, "tests": "Plasma BK virus PCR"}, {"key": "rv41", "label": "BK PCR — month 18", "offset": 547, "grace": 14, "tests": "Plasma BK virus PCR"}, {"key": "rv42", "label": "BK PCR — month 21", "offset": 638, "grace": 14, "tests": "Plasma BK virus PCR"}, {"key": "rv43", "label": "BK PCR — month 24", "offset": 730, "grace": 14, "tests": "Plasma BK virus PCR — surveillance ends"}, {"key": "rv44", "label": "CMV — end of prophylaxis review", "offset": 182, "grace": 14, "tests": "D+/R−: stop valganciclovir at 6 months and begin 1–2 weekly PCR for 3 months"}, {"key": "rv45", "label": "CMV PCR surveillance complete", "offset": 273, "grace": 21, "tests": "D+/R−: 3 months of post-prophylaxis PCR completed"}, {"key": "rv46", "label": "EBV DNA — if D+/R− only", "offset": 30, "grace": 7, "tests": "Monthly to month 6, then 3-monthly to month 12 (§G8.3)"}, {"key": "rv47", "label": "UPCR — month 3", "offset": 91, "grace": 14, "tests": "Urine protein-to-creatinine ratio"}, {"key": "rv48", "label": "UPCR — month 6", "offset": 182, "grace": 14, "tests": "Urine protein-to-creatinine ratio"}, {"key": "rv49", "label": "UPCR — month 9", "offset": 273, "grace": 14, "tests": "Urine protein-to-creatinine ratio"}, {"key": "rv50", "label": "UPCR — month 12", "offset": 365, "grace": 14, "tests": "Urine protein-to-creatinine ratio, then annually"}, {"key": "rv51", "label": "Annual comprehensive review — year 1", "offset": 365, "grace": 30, "tests": "Cardiovascular risk, bone health, cancer screening, vaccination, dental, psychosocial (§G8.5)"}, {"key": "rv52", "label": "Annual comprehensive review — year 2", "offset": 730, "grace": 30, "tests": "As §G8.5"}, {"key": "rv53", "label": "Annual comprehensive review — year 3", "offset": 1095, "grace": 30, "tests": "As §G8.5"}, {"key": "rv54", "label": "Annual comprehensive review — year 4", "offset": 1460, "grace": 30, "tests": "As §G8.5"}, {"key": "rv55", "label": "Annual comprehensive review — year 5", "offset": 1826, "grace": 30, "tests": "As §G8.5"}], "donorVisits": [{"key": "dv1", "label": "3–7 days after discharge", "offset": 5, "grace": 4, "tests": "Wound review, pain, return of function — creatinine, CBC, electrolytes"}, {"key": "dv2", "label": "1 month", "offset": 30, "grace": 10, "tests": "Recovery, return-to-work planning, psychological wellbeing — creatinine/eGFR, urinalysis, BP"}, {"key": "dv3", "label": "3 months", "offset": 91, "grace": 14, "tests": "Creatinine/eGFR, UPCR, blood pressure, weight"}, {"key": "dv4", "label": "6 months", "offset": 182, "grace": 21, "tests": "Creatinine/eGFR, urinalysis, blood pressure"}, {"key": "dv5", "label": "12 months", "offset": 365, "grace": 30, "tests": "Creatinine/eGFR, UPCR, fasting glucose, lipids, blood pressure, BMI"}, {"key": "dv6", "label": "Year 2", "offset": 730, "grace": 60, "tests": "Annual: creatinine/eGFR, UPCR, BP, weight, fasting glucose"}, {"key": "dv7", "label": "Year 3", "offset": 1095, "grace": 60, "tests": "Annual health check"}, {"key": "dv8", "label": "Year 4", "offset": 1460, "grace": 60, "tests": "Annual health check"}, {"key": "dv9", "label": "Year 5", "offset": 1826, "grace": 60, "tests": "Annual health check"}, {"key": "dv10", "label": "Year 6", "offset": 2191, "grace": 60, "tests": "Annual health check"}, {"key": "dv11", "label": "Year 7", "offset": 2556, "grace": 60, "tests": "Annual health check"}, {"key": "dv12", "label": "Year 8", "offset": 2922, "grace": 60, "tests": "Annual health check"}, {"key": "dv13", "label": "Year 9", "offset": 3287, "grace": 60, "tests": "Annual health check"}, {"key": "dv14", "label": "Year 10", "offset": 3652, "grace": 60, "tests": "Annual health check"}, {"key": "dv15", "label": "Year 11", "offset": 4017, "grace": 60, "tests": "Annual health check"}, {"key": "dv16", "label": "Year 12", "offset": 4383, "grace": 60, "tests": "Annual health check"}, {"key": "dv17", "label": "Year 13", "offset": 4748, "grace": 60, "tests": "Annual health check"}, {"key": "dv18", "label": "Year 14", "offset": 5113, "grace": 60, "tests": "Annual health check"}, {"key": "dv19", "label": "Year 15", "offset": 5478, "grace": 60, "tests": "Annual health check — follow-up continues for life"}], "recipCols": ["Creatinine / eGFR", "Tacrolimus trough"], "donorCols": ["Creatinine / eGFR", "UPCR", "Blood pressure", "Weight"]};
 </script>
 <script>
 /* ==========================================================================
@@ -423,6 +429,7 @@ function goBack() {
   suppressHistory = true;
   render();
 }
+let browseOpen = 'checklist'; // 'checklist' | 'history'
 let browseWho = 'recipient'; // 'donor' | 'recipient'
 let statusFilter = 'all'; // 'all' | 'waiting' | 'scheduled' | 'transplanted'
 let dateFrom = '';
@@ -508,11 +515,12 @@ const app = () => document.getElementById('app');
 function render() {
   const root = app();
   root.innerHTML = '';
-  // Password required for Registry (Register + View donors & recipients) only.
+  // Password required only for Register and View donors & recipients (and the history-linking list).
+  // The start page, Manual, Order Set, History, Nurse form and Files stay open.
   // Settings stays open via its own button; checklist tabs stay open once
   // you're already past Registry. CFG.password is shared to everyone via
   // DEFAULT_CFG, so this is the same password for every visitor.
-  if (CFG.password && !appUnlocked && activeTab === 'registry') {
+  if (CFG.password && !appUnlocked && activeTab === 'registry' && ['register', 'browse', 'linkhist'].includes(registryView)) {
     document.querySelector('.tabs').style.display = 'none';
     updatePatientBanner(false);
     const caseActionsEl = document.getElementById('caseActions');
@@ -536,10 +544,16 @@ function render() {
   const caseActionsEl = document.getElementById('caseActions');
   if (caseActionsEl) caseActionsEl.className = 'case-actions' + ((showTabs && activeTab !== 'help') ? '' : ' off');
   if (activeTab === 'registry') root.appendChild(renderRegistry());
-  else if (activeTab === 'overview') root.appendChild(renderOverview());
+  else if (activeTab === 'overview') { autofillChecklists(); root.appendChild(renderOverview()); }
   else if (activeTab === 'intake') root.appendChild(renderDonorIntake());
-  else if (activeTab === 'donor') root.appendChild(renderChecklist('donor'));
-  else if (activeTab === 'recipient') root.appendChild(renderChecklist('recipient'));
+  else if (activeTab === 'donor' || activeTab === 'recipient') {
+    autofillChecklists();
+    const cw = renderChecklist(activeTab);
+    cw.insertBefore(caseSwitcher(activeTab, 'checklist'), cw.firstChild);
+    root.appendChild(cw);
+  }
+  else if (activeTab === 'rhist') root.appendChild(renderCaseHistory('recipient'));
+  else if (activeTab === 'dhist') root.appendChild(renderCaseHistory('donor'));
   else if (activeTab === 'rfu') root.appendChild(renderFollowUp('rfu'));
   else if (activeTab === 'dfu') root.appendChild(renderFollowUp('dfu'));
   else if (activeTab === 'help') root.appendChild(renderHelp());
@@ -586,6 +600,9 @@ function pinInput(placeholder) {
 
 function renderAppLock() {
   const wrap = el('div', { class: 'stack' });
+  const backHome = el('button', { class: 'btn btn-ghost', text: '\u2190 Back to start' });
+  backHome.addEventListener('click', () => { registryView = 'home'; render(); });
+  wrap.appendChild(backHome);
   const hero = el('section', { class: 'reg-hero' });
   hero.appendChild(el('h2', { text: 'NNUH Kidney Transplant Program' }));
   hero.appendChild(el('p', { text: 'Enter the password to continue.' }));
@@ -629,6 +646,7 @@ function renderRegistry() {
   if (registryView === 'register') { wrap.appendChild(renderRegisterForm()); return wrap; }
   if (registryView === 'nurseform') { wrap.appendChild(renderNurseFormInline()); return wrap; }
   if (registryView === 'historymenu') { wrap.appendChild(renderHistoryMenu()); return wrap; }
+  if (registryView === 'linkhist') { wrap.appendChild(renderLinkHistories()); return wrap; }
   if (registryView === 'rechistory') { wrap.appendChild(renderIframeFormInline('Recipient History & Examination', RECIPIENT_HISTORY_HTML, 'recipientHistFrame', false, 'krt-hp-v1')); return wrap; }
   if (registryView === 'donorhistory') { wrap.appendChild(renderIframeFormInline('Donor History & Examination', DONOR_HISTORY_HTML, 'donorHistFrame', false, 'krt-donor-v1')); return wrap; }
   if (registryView === 'rechistoryview') { wrap.appendChild(renderIframeFormInline('View Recipient History', RECIPIENT_HISTORY_HTML, 'recipientHistFrameView', true, 'krt-hp-v1')); return wrap; }
@@ -682,6 +700,96 @@ function renderRegistryHome() {
   return box;
 }
 
+/* ===== Link already-saved histories to couples (additive: only adds a link field to the case) ===== */
+const normName = (x) => String(x || '').toLowerCase().replace(/[^a-z0-9\u0600-\u06ff ]/g, ' ').replace(/\s+/g, ' ').trim();
+function nameScore(a, b) {
+  const A = normName(a).split(' ').filter(Boolean), B = normName(b).split(' ').filter(Boolean);
+  if (!A.length || !B.length) return 0;
+  const hit = A.filter((t) => B.includes(t)).length;
+  return hit / Math.max(A.length, B.length);
+}
+function renderLinkHistories() {
+  const wrap = el('div', { class: 'stack' });
+  const back = el('button', { class: 'btn btn-ghost', text: '\u2190 Back' });
+  back.addEventListener('click', () => { registryView = 'historymenu'; render(); });
+  wrap.appendChild(back);
+  const head = card('Link saved histories to couples',
+    'Pick the couple each saved history belongs to, then press Link. Only a small link is added to the couple \u2014 the history itself is never moved, changed or deleted, and you can attach more later.');
+  const box = el('div', { id: 'linkBox' });
+  head.appendChild(box);
+  wrap.appendChild(head);
+  if (!cloudReady()) { box.appendChild(el('p', { class: 'muted-note', text: 'Connect to Google Sheets first (Settings).' })); return wrap; }
+  box.appendChild(el('p', { class: 'muted-note', text: 'Loading saved histories and couples\u2026' }));
+  (async () => {
+    try {
+      await Promise.all(['recipient', 'donor'].map((w) => histPull(HIST[w].store).catch(() => {})));
+      const cases = await gasListCases('');
+      box.innerHTML = '';
+      const label = (c) => (c.recipientName || 'Unnamed recipient') + '  /  ' + (c.donorName || 'Unnamed donor');
+      const rows = [];
+      ['recipient', 'donor'].forEach((who) => {
+        histLocalLoad(HIST[who].store).forEach((r) => {
+          const nmKey = who === 'recipient' ? 'recipientName' : 'donorName';
+          const exact = cases.find((c) => normName(c[nmKey]) && normName(c[nmKey]) === normName(r.code));
+          let best = null, bs = 0;
+          cases.forEach((c) => { const sc = nameScore(r.code, c[nmKey]); if (sc > bs) { bs = sc; best = c; } });
+          rows.push({ who, r, exact, best: bs >= 0.5 ? best : null, bs });
+        });
+      });
+      if (!rows.length) { box.appendChild(el('p', { class: 'muted-note', text: 'No saved histories found.' })); return; }
+      const chosen = [];
+      rows.forEach((row) => {
+        const line = el('div', { style: 'display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 0;border-top:1px solid #e3e7ee' });
+        line.appendChild(el('b', { text: HIST[row.who].label + ' \u00b7 ' + row.r.code + (row.r.date ? ' \u00b7 ' + row.r.date : ''), style: 'min-width:240px' }));
+        if (row.exact) {
+          line.appendChild(el('span', { class: 'muted-note', text: '\u2713 Already shows in ' + label(row.exact) + ' (same name) \u2014 nothing to do' }));
+          box.appendChild(line); return;
+        }
+        const cb = el('input', { type: 'checkbox' });
+        const sel = el('select', { class: 'input', style: 'max-width:340px' });
+        sel.appendChild(el('option', { value: '', text: '\u2014 choose the couple \u2014' }));
+        cases.forEach((c) => sel.appendChild(el('option', { value: c.caseId, text: label(c) })));
+        if (row.best) { sel.value = row.best.caseId; cb.checked = true; }
+        line.append(cb, sel);
+        if (row.best) line.appendChild(el('span', { class: 'muted-note', text: 'suggested by name' }));
+        chosen.push({ row, cb, sel });
+        box.appendChild(line);
+      });
+      const go = el('button', { class: 'btn', text: 'Link the ticked histories', style: 'margin-top:12px' });
+      const out = el('p', { class: 'muted-note' });
+      go.addEventListener('click', async () => {
+        const todo = chosen.filter((x) => x.cb.checked && x.sel.value);
+        if (!todo.length) { toast('Tick a history and choose its couple first.', true); return; }
+        go.disabled = true; let ok = 0; const notes = [];
+        for (const x of todo) {
+          const meta = HIST[x.row.who].meta;
+          try {
+            const before = await gasGetCase(x.sel.value);
+            if (before.meta && before.meta[meta] && before.meta[meta] !== x.row.r.code) { notes.push('Skipped \u201c' + x.row.r.code + '\u201d: that couple already has \u201c' + before.meta[meta] + '\u201d linked.'); continue; }
+            const snapshot = JSON.stringify(before);
+            const upd = JSON.parse(snapshot);
+            upd.meta = Object.assign({}, upd.meta, { [meta]: x.row.r.code });
+            await gasUpsertCase(upd);
+            const after = await gasGetCase(x.sel.value);
+            const a = JSON.parse(JSON.stringify(after)); if (a.meta) delete a.meta[meta];
+            const b = JSON.parse(snapshot); if (b.meta) delete b.meta[meta];
+            const same = JSON.stringify(a.items || {}) === JSON.stringify(b.items || {}) && JSON.stringify(a.visits || {}) === JSON.stringify(b.visits || {}) && JSON.stringify(a.intake || {}) === JSON.stringify(b.intake || {});
+            if (!same) { await gasUpsertCase(JSON.parse(snapshot)); notes.push('Could not verify \u201c' + x.row.r.code + '\u201d \u2014 the couple was restored to how it was.'); continue; }
+            ok += 1; x.cb.checked = false; x.cb.disabled = true; x.sel.disabled = true;
+          } catch (e) { notes.push('Could not link \u201c' + x.row.r.code + '\u201d: ' + (e && e.message ? e.message : e)); }
+        }
+        go.disabled = false;
+        out.textContent = ok + ' linked. ' + notes.join(' ');
+      });
+      box.append(go, out);
+    } catch (e) {
+      box.innerHTML = '';
+      box.appendChild(el('p', { class: 'muted-note', text: 'Could not load: ' + (e && e.message ? e.message : e) }));
+    }
+  })();
+  return wrap;
+}
+
 function renderHistoryMenu() {
   const wrap = el('div', { class: 'stack' });
   const back = el('button', { class: 'btn btn-ghost', text: '← Back' });
@@ -713,6 +821,9 @@ function renderHistoryMenu() {
   viewDonor.addEventListener('click', () => { registryView = 'donorhistoryview'; render(); });
   box.append(fillRec, fillDonor, viewRec, viewDonor);
   wrap.appendChild(box);
+  const linkBtn = el('button', { class: 'btn', text: 'Link saved histories to couples', style: 'margin-top:12px' });
+  linkBtn.addEventListener('click', () => { registryView = 'linkhist'; render(); });
+  wrap.appendChild(linkBtn);
   return wrap;
 }
 
@@ -923,6 +1034,183 @@ function renderIframeFormInline(title, htmlSrc, frameId, startNote, storeKey) {
   return wrap;
 }
 
+/* ===================== History <-> Checklist: one place per couple ===================== */
+const FILES_URL = 'https://drive.google.com/drive/folders/1emVGacfTxbF1aDX3K6UbrSM7e4woeHbW?usp=drive_link';
+const HIST = {
+  recipient: { store: 'krt-hp-v1', meta: 'recipientHistCode', frame: 'caseRecHistFrame', label: 'Recipient', tab: 'rhist' },
+  donor: { store: 'krt-donor-v1', meta: 'donorHistCode', frame: 'caseDonHistFrame', label: 'Donor', tab: 'dhist' },
+};
+const histSrc = (which) => (which === 'recipient' ? RECIPIENT_HISTORY_HTML : DONOR_HISTORY_HTML);
+function histCodeFor(which) {
+  const h = HIST[which];
+  if (S.meta[h.meta]) return S.meta[h.meta];
+  const nm = String((which === 'recipient' ? S.meta.recipientName : S.meta.donorName) || '').trim();
+  return nm || ((which === 'recipient' ? 'R-' : 'D-') + String(S.meta.caseId || 'new').slice(-6));
+}
+function histFind(which, code) {
+  return histLocalLoad(HIST[which].store).find((r) => String(r.code) === String(code));
+}
+const hjoin = (v) => (Array.isArray(v) ? v : [v]).filter((x) => x && !/^not (yet )?(tested|done|screened)/i.test(String(x))).join(', ');
+const HIST_TO_ITEM = {
+  recipient: {
+    r15: (v) => hjoin(v.hiv) && 'HIV: ' + hjoin(v.hiv),
+    r16: (v) => hjoin(v.hbv) && 'Hepatitis B: ' + hjoin(v.hbv) + (v.hbstitre ? ' (anti-HBs ' + v.hbstitre + ' mIU/mL)' : ''),
+    r17: (v) => hjoin(v.hcv) && 'Hepatitis C: ' + hjoin(v.hcv),
+    r22: (v) => (v.tbhx ? 'TB: ' + v.tbhx + (hjoin(v.tbtest) ? ' \u2014 screening: ' + hjoin(v.tbtest) : '') : ''),
+    r23: (v) => v.abo && 'Blood group ' + v.abo,
+    r26: (v) => hjoin(v.xmdirect) && 'Lymphocytotoxicity (direct): ' + hjoin(v.xmdirect),
+  },
+  donor: {
+    d22: (v) => v.abo && 'Blood group ' + v.abo,
+    d_hiv: (v) => hjoin(v.hiv) && 'HIV: ' + hjoin(v.hiv),
+    d24: (v) => hjoin(v.hbv) && 'Hepatitis B: ' + hjoin(v.hbv),
+    d25: (v) => hjoin(v.hcv) && 'Hepatitis C: ' + hjoin(v.hcv),
+    d_tb: (v) => hjoin(v.tb) && 'TB: ' + hjoin(v.tb),
+  },
+};
+// History -> Checklist: fills only EMPTY result boxes, never marks anything complete.
+function autofillChecklists() {
+  if (!hasCase) return 0;
+  let n = 0;
+  ['recipient', 'donor'].forEach((who) => {
+    const rec = histFind(who, histCodeFor(who));
+    if (!rec || !rec.v) return;
+    const map = HIST_TO_ITEM[who];
+    (DATA[who] || []).forEach((it) => {
+      const f = map[it.key];
+      if (!f || it.group || (it.components && it.components.length)) return;
+      const cur = S.items[it.key] || {};
+      if (cur.na || String(cur.result || '').trim()) return;
+      let t = '';
+      try { t = f(rec.v) || ''; } catch (e) { t = ''; }
+      if (!t) return;
+      itemState(it.key).result = t + ' (from History)';
+      n += 1;
+    });
+  });
+  if (n) markDirty();
+  return n;
+}
+// Case / Checklist -> History: fills only EMPTY fields of the form.
+function histFillFromCase(which, V) {
+  const dob = which === 'recipient' ? S.meta.recipientDob : S.meta.donorDob;
+  if (!V.age && dob) {
+    const d = new Date(dob), t = new Date();
+    if (!isNaN(d)) {
+      let a = t.getFullYear() - d.getFullYear();
+      const m = t.getMonth() - d.getMonth();
+      if (m < 0 || (m === 0 && t.getDate() < d.getDate())) a -= 1;
+      if (a > 0 && a < 120) V.age = String(a);
+    }
+  }
+  const k = which === 'recipient' ? { abo: 'r23', hiv: 'r15' } : { abo: 'd22', hiv: 'd_hiv' };
+  const res = (key) => String((S.items[key] || {}).result || '');
+  if (!V.abo) {
+    const m = res(k.abo).replace(/^\s*blood group\s*/i, '').match(/^\s*(AB|A|B|O)\b/i);
+    if (m) V.abo = m[1].toUpperCase();
+  }
+  if (!V.hiv) { const r = res(k.hiv); if (/neg/i.test(r) && !/pos/i.test(r)) V.hiv = 'Negative'; }
+}
+function caseSwitcher(which, mode) {
+  const bar = el('div', { class: 'segmented', style: 'margin-bottom:12px;width:fit-content' });
+  [['checklist', HIST[which].label + ' checklist', which], ['history', HIST[which].label + ' history', HIST[which].tab]].forEach(([k, lbl, tab]) => {
+    const b = el('button', { class: 'seg-btn' + (mode === k ? ' on' : ''), text: lbl });
+    b.addEventListener('click', () => { activeTab = tab; render(); });
+    bar.appendChild(b);
+  });
+  return bar;
+}
+function renderCaseHistory(which) {
+  const h = HIST[which];
+  const wrap = el('div', { class: 'stack' });
+  wrap.appendChild(caseSwitcher(which, 'history'));
+  const head = card(h.label + ' history & examination',
+    'Saved inside this couple automatically. Empty fields are filled from the checklist, and the checklist is filled from what you enter here.');
+  const code = histCodeFor(which);
+  head.appendChild(el('p', { class: 'muted-note', text: 'Linked record: ' + code }));
+  const row = el('div', { style: 'display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px' });
+  const sel = el('select', { class: 'input', style: 'max-width:320px' });
+  sel.appendChild(el('option', { value: '', text: '\u2014 attach an already saved history \u2014' }));
+  const fillSel = () => {
+    while (sel.options.length > 1) sel.remove(1);
+    histLocalLoad(h.store).forEach((r) => sel.appendChild(el('option', { value: String(r.code), text: String(r.code) + (r.date ? ' \u00b7 ' + r.date : '') })));
+  };
+  fillSel();
+  const attach = el('button', { class: 'btn', text: 'Attach to this couple' });
+  attach.addEventListener('click', () => {
+    if (!sel.value) { toast('Pick a saved history first.', true); return; }
+    S.meta[h.meta] = sel.value; markDirty(); toast('Attached \u201c' + sel.value + '\u201d to this couple.'); render();
+  });
+  const pr = el('button', { class: 'btn', text: 'Print' });
+  row.append(sel, attach, pr);
+  head.appendChild(row);
+  const statusEl = el('p', { class: 'muted-note', text: '' });
+  head.appendChild(statusEl);
+  const setStatus = (t) => { statusEl.textContent = t; };
+  wrap.appendChild(head);
+
+  const frame = document.createElement('iframe');
+  frame.id = h.frame;
+  frame.style.cssText = 'width:100%;min-height:80vh;border:0;border-radius:10px;background:#fff;';
+  frame.setAttribute('title', h.label + ' history');
+  wrap.appendChild(frame);
+  pr.addEventListener('click', () => { try { frame.contentWindow.focus(); frame.contentWindow.print(); } catch (e) { window.print(); } });
+
+  let base = null, timer = null;
+  frame.addEventListener('load', () => {
+    try {
+      const w = frame.contentWindow;
+      histHook(frame, h.store, setStatus);
+      const rec = histFind(which, code);
+      if (rec && rec.v) w.V = JSON.parse(JSON.stringify(rec.v));
+      w.V.code = code;
+      histFillFromCase(which, w.V);
+      w.render();
+      base = JSON.stringify(w.V);
+      let first = !rec;
+      timer = setInterval(() => {
+        if (!frame.isConnected) { clearInterval(timer); return; }
+        try {
+          const ww = frame.contentWindow;
+          if (!ww || !ww.V || !ww.V.code) return;
+          const now = JSON.stringify(ww.V);
+          if (now === base) return;
+          base = now;
+          const recs = ww.loadStore().filter((x) => x.code !== ww.V.code);
+          recs.unshift({ code: ww.V.code, date: ww.V.date, saved: new Date().toISOString().slice(0, 10), v: JSON.parse(now) });
+          ww.writeStore(recs.slice(0, 40));
+          if (S.meta[h.meta] !== ww.V.code) { S.meta[h.meta] = ww.V.code; markDirty(); }
+          first = false;
+          setStatus('Saved ' + new Date().toLocaleTimeString());
+        } catch (e) { /* form still usable */ }
+      }, 2500);
+    } catch (e) { /* ignore */ }
+  });
+  const dlShim = '<script>window.claude=window.claude||{use:async function(n){if(n!=="downloads")throw new Error("unsupported");return{save:function(o){return parent.__histDownload(o.filename,o.data);}};}};<\/script>';
+  let finalSrc = String(histSrc(which)).replace(/Saved on this device/g, 'Saved');
+  finalSrc = /<head[^>]*>/i.test(finalSrc) ? finalSrc.replace(/<head[^>]*>/i, (m) => m + dlShim) : dlShim + finalSrc;
+  if (cloudReady()) {
+    setStatus('Syncing saved histories\u2026');
+    const timeout = new Promise((_, rej) => setTimeout(() => rej(new Error('timed out')), 12000));
+    Promise.race([histPull(h.store), timeout])
+      .then(() => setStatus('Synced with your Google Sheet \u2713'))
+      .catch((err) => setStatus('Could not reach the Google Sheet (' + (err && err.message ? err.message : err) + ') \u2014 using what is on this device.'))
+      .finally(() => { fillSel(); frame.srcdoc = finalSrc; });
+  } else {
+    setStatus('Not connected to Google Sheets \u2014 saved on this device only.');
+    frame.srcdoc = finalSrc;
+  }
+  return wrap;
+}
+function bgPullHistories() {
+  if (!cloudReady()) return;
+  ['recipient', 'donor'].forEach((w) => {
+    histPull(HIST[w].store).then(() => {
+      if (autofillChecklists() && ['overview', 'donor', 'recipient'].includes(activeTab)) render();
+    }).catch(() => {});
+  });
+}
+
 function renderRegisterForm() {
   const wrap = el('div', { class: 'stack' });
   const back = el('button', { class: 'btn btn-ghost', text: '\u2190 Back' });
@@ -968,7 +1256,8 @@ function renderRegisterForm() {
   regCard.appendChild(statusRow);
 
   const regBtn = el('button', { class: 'btn', text: 'Register and open', style: 'margin-top:14px' });
-  regBtn.addEventListener('click', async () => {
+  const regHist = el('button', { class: 'btn btn-ghost', text: 'Register and open History', style: 'margin:14px 0 0 8px' });
+  const doRegister = async (tab) => {
     if (!tmp.recipientName && !tmp.donorName) { toast('Enter at least a donor or recipient name.', true); return; }
     if (dirty && hasCase && !confirm('Discard the currently open case and register a new one?')) return;
     S = blankState();
@@ -978,10 +1267,13 @@ function renderRegisterForm() {
     if (cloudReady()) { await cloudSave(true); toast('Case registered.'); }
     else toast('Case started (not saved to cloud \u2014 add a Google Apps Script URL in Settings).');
     registryView = 'home';
-    activeTab = 'overview';
+    activeTab = tab;
     render();
-  });
+  };
+  regBtn.addEventListener('click', () => doRegister('overview'));
+  regHist.addEventListener('click', () => doRegister('rhist'));
   regCard.appendChild(regBtn);
+  regCard.appendChild(regHist);
   wrap.appendChild(regCard);
   return wrap;
 }
@@ -1000,6 +1292,13 @@ function renderRegistryBrowse() {
     subTabs.appendChild(b);
   });
   wrap.appendChild(subTabs);
+  const openAs = el('div', { class: 'segmented', style: 'width:fit-content;margin:8px 0' });
+  [['checklist', 'Open Checklist'], ['history', 'Open History']].forEach(([k, lbl]) => {
+    const b = el('button', { class: 'seg-btn' + (browseOpen === k ? ' on' : ''), text: lbl });
+    b.addEventListener('click', () => { browseOpen = k; render(); });
+    openAs.appendChild(b);
+  });
+  wrap.appendChild(openAs);
 
   // search + status + date filter
   const listCard = card('Registered ' + (browseWho === 'donor' ? 'donors' : 'recipients'), 'Search by name or MRN, filter by status or the date the case was opened, then click a row to open it.');
@@ -1084,7 +1383,7 @@ function renderRegistryBrowse() {
       row.appendChild(delBtn);
       row.addEventListener('click', () => {
         if (dirty && hasCase && !confirm('Discard unsaved changes on the current case and open this one?')) return;
-        openCase(c.caseId);
+        openCase(c.caseId, browseOpen === 'history' ? (browseWho === 'donor' ? 'dhist' : 'rhist') : null);
       });
       listBox.appendChild(row);
     });
@@ -1129,6 +1428,11 @@ function renderOverview() {
     tile('Donor follow-up', 'Lifelong schedule', 'dfu', null),
     tile('Recipient follow-up', 'Post-transplant schedule', 'rfu', null),
   );
+  [['Recipient history', 'History & examination', 'rhist'], ['Donor history', 'History & examination', 'dhist']].forEach(([l, sub, tb]) => {
+    const b = el('button', { class: 'sheet-tile' }, [el('span', { class: 'pct', text: '\u{1F4DC}' }), el('b', { text: l }), el('span', { text: sub })]);
+    b.addEventListener('click', () => { activeTab = tb; render(); });
+    tiles.appendChild(b);
+  });
   head.appendChild(tiles);
   wrap.appendChild(head);
 
@@ -1636,7 +1940,7 @@ async function cloudSave(silent) {
     if (!silent) toast('Could not save to the cloud — ' + e.message, true);
   }
 }
-async function openCase(caseId) {
+async function openCase(caseId, tab) {
   try {
     const data = await gasGetCase(caseId);
     S = Object.assign(blankState(), data);
@@ -1645,8 +1949,9 @@ async function openCase(caseId) {
     S.intake = data.intake || {};
     hasCase = true;
     markClean();
-    activeTab = 'overview';
+    activeTab = tab || 'overview';
     render();
+    bgPullHistories();
   } catch (e) {
     toast('Could not open that case — ' + e.message, true);
   }
