@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
 <meta name="color-scheme" content="light">
 <title>Transplant Coordinator Tracker — NNUH Kidney Transplant Program</title>
 <meta name="description" content="Interactive donor and recipient checklist and follow-up tracker for the An-Najah National University Hospital Kidney Transplant Program.">
@@ -288,6 +289,7 @@ dl.help dd{margin:4px 0 0;color:var(--ink);font-size:13.5px;max-width:80ch}
 
 <nav class="tabs">
   <div class="tabs-in">
+      <button class="tab" data-tab="summary">Summary</button>
       <button class="tab" data-tab="overview">Overview</button>
       <button class="tab" data-tab="intake">Donor Questionnaire</button>
       <button class="tab" data-tab="donor">Donor checklist</button>
@@ -429,7 +431,7 @@ function goBack() {
   suppressHistory = true;
   render();
 }
-let browseOpen = 'checklist'; // 'checklist' | 'history'
+let browseOpen = 'summary'; // 'summary' | 'checklist' | 'history'
 let browseWho = 'recipient'; // 'donor' | 'recipient'
 let statusFilter = 'all'; // 'all' | 'waiting' | 'scheduled' | 'transplanted'
 let dateFrom = '';
@@ -552,6 +554,7 @@ function render() {
     cw.insertBefore(caseSwitcher(activeTab, 'checklist'), cw.firstChild);
     root.appendChild(cw);
   }
+  else if (activeTab === 'summary') { autofillChecklists(); root.appendChild(renderSummary()); }
   else if (activeTab === 'rhist') root.appendChild(renderCaseHistory('recipient'));
   else if (activeTab === 'dhist') root.appendChild(renderCaseHistory('donor'));
   else if (activeTab === 'rfu') root.appendChild(renderFollowUp('rfu'));
@@ -1204,11 +1207,172 @@ function renderCaseHistory(which) {
 }
 function bgPullHistories() {
   if (!cloudReady()) return;
-  ['recipient', 'donor'].forEach((w) => {
-    histPull(HIST[w].store).then(() => {
-      if (autofillChecklists() && ['overview', 'donor', 'recipient'].includes(activeTab)) render();
-    }).catch(() => {});
+  summaryPulledFor = S.meta.caseId;
+  const snap = () => String(localStorage.getItem(HIST.recipient.store)) + String(localStorage.getItem(HIST.donor.store));
+  const before = snap();
+  Promise.all(['recipient', 'donor'].map((w) => histPull(HIST[w].store).catch(() => {}))).then(() => {
+    const changed = autofillChecklists() > 0 || snap() !== before;
+    if (changed && ['summary', 'overview', 'donor', 'recipient'].includes(activeTab)) render();
   });
+}
+
+/* ===================== One-click couple summary (History note + Checklist) ===================== */
+function histNoteData(which) {
+  const rec = histFind(which, histCodeFor(which));
+  if (!rec || !rec.v) return Promise.resolve(null);
+  return new Promise((resolve) => {
+    const f = document.createElement('iframe');
+    f.style.cssText = 'position:fixed;left:-9999px;top:0;width:900px;height:700px;visibility:hidden';
+    let done = false;
+    const finish = (val) => { if (done) return; done = true; try { f.remove(); } catch (e) { /* ignore */ } resolve(val); };
+    f.addEventListener('load', () => {
+      try {
+        const w = f.contentWindow;
+        w.V = JSON.parse(JSON.stringify(rec.v));
+        const secs = JSON.parse(JSON.stringify(w.noteData()));
+        let bmi = '';
+        try { bmi = w.bmiStr ? w.bmiStr() : ''; } catch (e) { bmi = ''; }
+        finish({ v: rec.v, sections: secs, bmi });
+      } catch (e) { finish(null); }
+    });
+    f.srcdoc = histSrc(which);
+    document.body.appendChild(f);
+    setTimeout(() => finish(null), 10000);
+  });
+}
+function checklistSummary(which) {
+  const list = DATA[which] || [];
+  const groups = [];
+  let g = null, n = 0;
+  list.forEach((it) => {
+    if (it.group) { g = { name: it.group, done: [], open: [] }; groups.push(g); return; }
+    if (!g) { g = { name: '', done: [], open: [] }; groups.push(g); }
+    n += 1;
+    const st = (S.items && S.items[it.key]) || {};
+    const status = statusOf(itemState(it.key));
+    const comp = it.components && it.components.length
+      ? it.components.map((c) => (st.values && st.values[c] ? c + ' ' + st.values[c] : '')).filter(Boolean).join(' \u00b7 ')
+      : String(st.result || '').trim();
+    const entry = { n, text: it.text, ref: it.ref, status, result: comp, completed: st.completed || '', notes: String(st.notes || '').trim() };
+    (status === 'complete' || status === 'na' || comp || entry.notes ? g.done : g.open).push(entry);
+  });
+  return groups;
+}
+function summaryPlainText() {
+  const L = [];
+  L.push('KIDNEY TRANSPLANT PROGRAM \u2014 COUPLE SUMMARY');
+  L.push('Recipient: ' + (S.meta.recipientName || '\u2014') + '    Donor: ' + (S.meta.donorName || '\u2014') + '    Case: ' + (S.meta.caseId || '\u2014'));
+  ['recipient', 'donor'].forEach((w) => {
+    L.push(''); L.push('===== ' + HIST[w].label.toUpperCase() + ' CHECKLIST =====');
+    checklistSummary(w).forEach((gr) => {
+      if (!gr.done.length) return;
+      L.push(''); L.push(gr.name);
+      gr.done.forEach((e) => L.push('  [' + (STATUS_LABEL[e.status] || e.status) + '] ' + e.text + (e.result ? ' \u2014 ' + e.result : '') + (e.completed ? ' (' + e.completed + ')' : '') + (e.notes ? ' | ' + e.notes : '')));
+    });
+  });
+  return L.join('\n');
+}
+let summaryPulledFor = null;
+function renderSummary() {
+  const wrap = el('div', { class: 'stack summary-page' });
+  const tl = tally(DATA.recipient), td = tally(DATA.donor);
+  const head = el('section', { class: 'reg-hero' });
+  head.appendChild(el('h2', { text: (S.meta.recipientName || 'Unnamed recipient') + '  \u2194  ' + (S.meta.donorName || 'Unnamed donor') }));
+  const bits = ['Case ' + (S.meta.caseId || '\u2014')];
+  if (S.meta.transplantDate) bits.push('Transplant ' + S.meta.transplantDate);
+  bits.push('Recipient checklist ' + (tl && tl.pct != null ? tl.pct : 0) + '%');
+  bits.push('Donor checklist ' + (td && td.pct != null ? td.pct : 0) + '%');
+  head.appendChild(el('p', { text: bits.join('  \u00b7  ') }));
+  wrap.appendChild(head);
+
+  const bar = el('div', { style: 'display:flex;gap:8px;flex-wrap:wrap' });
+  const printB = el('button', { class: 'btn', text: 'Print summary' });
+  printB.addEventListener('click', () => window.print());
+  const copyB = el('button', { class: 'btn', text: 'Copy checklist text' });
+  copyB.addEventListener('click', () => { try { navigator.clipboard.writeText(summaryPlainText()); toast('Copied.'); } catch (e) { toast('Could not copy.', true); } });
+  bar.append(printB, copyB);
+  wrap.appendChild(bar);
+
+  const cols = el('div', { class: 'summary-cols', style: 'display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:16px;align-items:start' });
+  wrap.appendChild(cols);
+  const colFor = (which) => {
+    const col = el('div', { class: 'stack' });
+    const t = el('h3', { text: HIST[which].label, style: 'margin:0;color:#224054' });
+    col.appendChild(t);
+    const hc = card(HIST[which].label + ' history & examination', null);
+    const hb = el('div', { class: 'summary-hist' });
+    hb.appendChild(el('p', { class: 'muted-note', text: 'Loading\u2026' }));
+    hc.appendChild(hb);
+    const open = el('button', { class: 'btn', text: 'Open / edit history', style: 'margin-top:8px' });
+    open.addEventListener('click', () => { activeTab = HIST[which].tab; render(); });
+    hc.appendChild(open);
+    col.appendChild(hc);
+    const cc = card(HIST[which].label + ' checklist', null);
+    const groups = checklistSummary(which);
+    const chip = { complete: 'background:#dff3e4;color:#14532d', na: 'background:#e8eaee;color:#444', pending: 'background:#fff1d6;color:#7a4b00', todo: 'background:#eee;color:#555' };
+    let any = false, pend = 0;
+    groups.forEach((gr) => {
+      pend += gr.open.length;
+      if (!gr.done.length) return;
+      any = true;
+      cc.appendChild(el('div', { text: gr.name, style: 'font-weight:700;margin:12px 0 4px;color:#224054' }));
+      gr.done.forEach((e) => {
+        const r = el('div', { style: 'display:flex;gap:8px;align-items:flex-start;padding:4px 0;border-top:1px solid #eef0f4;font-size:13.5px' });
+        r.appendChild(el('span', { text: STATUS_LABEL[e.status] || e.status, style: 'flex:none;padding:1px 8px;border-radius:10px;font-size:11.5px;' + (chip[e.status] || '') }));
+        const body = el('div');
+        body.appendChild(el('div', { text: e.text }));
+        if (e.result) body.appendChild(el('div', { text: e.result, style: 'color:#224054;font-weight:600' }));
+        if (e.completed) body.appendChild(el('div', { text: 'Completed ' + e.completed, style: 'color:#666;font-size:12px' }));
+        if (e.notes) body.appendChild(el('div', { text: e.notes, style: 'color:#555;font-style:italic;font-size:12.5px' }));
+        r.appendChild(body); cc.appendChild(r);
+      });
+    });
+    if (!any) cc.appendChild(el('p', { class: 'muted-note', text: 'Nothing recorded in this checklist yet.' }));
+    if (pend) {
+      const det = document.createElement('details'); det.style.marginTop = '12px';
+      det.appendChild(el('summary', { text: 'Still open (' + pend + ')', style: 'cursor:pointer;font-weight:600' }));
+      groups.forEach((gr) => { if (!gr.open.length) return;
+        det.appendChild(el('div', { text: gr.name, style: 'margin:8px 0 2px;color:#224054;font-weight:600;font-size:13px' }));
+        gr.open.forEach((e) => det.appendChild(el('div', { text: '\u2610 ' + e.text, style: 'font-size:13px;padding:1px 0' })));
+      });
+      cc.appendChild(det);
+    }
+    const oc = el('button', { class: 'btn', text: 'Open / edit checklist', style: 'margin-top:10px' });
+    oc.addEventListener('click', () => { activeTab = which; render(); });
+    cc.appendChild(oc);
+    col.appendChild(cc);
+    // fill history note asynchronously
+    histNoteData(which).then((d) => {
+      hb.innerHTML = '';
+      if (!d) { hb.appendChild(el('p', { class: 'muted-note', text: 'No history saved for this ' + which + ' yet.' })); return; }
+      const v = d.v || {};
+      hb.appendChild(el('div', { text: 'Candidate ' + (v.code || '\u2014') + (v.age ? ', ' + v.age + ' years' : '') + (v.sex ? ', ' + String(v.sex).toLowerCase() : '') + (v.date ? '  \u00b7  ' + v.date : ''), style: 'font-weight:600;margin-bottom:6px' }));
+      (d.sections || []).forEach((sec) => {
+        hb.appendChild(el('div', { text: sec.nm, style: 'font-weight:700;margin:12px 0 3px;color:#224054;border-bottom:1px solid #e3e7ee' }));
+        (sec.lines || []).forEach((ln) => {
+          if (ln.para != null) { hb.appendChild(el('div', { text: ln.para, style: 'font-size:13.5px;padding:1px 0' })); return; }
+          const r = el('div', { style: 'display:flex;gap:8px;font-size:13.5px;padding:1px 0' });
+          r.appendChild(el('span', { text: ln.l, style: 'flex:0 0 38%;color:#555' }));
+          r.appendChild(el('span', { text: String(ln.v) }));
+          hb.appendChild(r);
+        });
+        if (/^vital/i.test(sec.nm) && d.bmi) hb.appendChild(el('div', { text: 'Body mass index: ' + String(d.bmi).replace('BMI ', ''), style: 'font-size:13.5px' }));
+      });
+    });
+    return col;
+  };
+  cols.append(colFor('recipient'), colFor('donor'));
+  // Pull the latest saved histories once per opening; redraw only if something actually changed.
+  if (cloudReady() && summaryPulledFor !== S.meta.caseId) {
+    summaryPulledFor = S.meta.caseId;
+    const snap = () => HIST.recipient.store + localStorage.getItem(HIST.recipient.store) + localStorage.getItem(HIST.donor.store);
+    const before = snap();
+    Promise.all(['recipient', 'donor'].map((w) => histPull(HIST[w].store).catch(() => {}))).then(() => {
+      const changed = autofillChecklists() > 0 || snap() !== before;
+      if (changed && activeTab === 'summary') render();
+    });
+  }
+  return wrap;
 }
 
 function renderRegisterForm() {
@@ -1293,7 +1457,7 @@ function renderRegistryBrowse() {
   });
   wrap.appendChild(subTabs);
   const openAs = el('div', { class: 'segmented', style: 'width:fit-content;margin:8px 0' });
-  [['checklist', 'Open Checklist'], ['history', 'Open History']].forEach(([k, lbl]) => {
+  [['summary', 'Open Summary'], ['checklist', 'Open Checklist'], ['history', 'Open History']].forEach(([k, lbl]) => {
     const b = el('button', { class: 'seg-btn' + (browseOpen === k ? ' on' : ''), text: lbl });
     b.addEventListener('click', () => { browseOpen = k; render(); });
     openAs.appendChild(b);
@@ -1383,7 +1547,7 @@ function renderRegistryBrowse() {
       row.appendChild(delBtn);
       row.addEventListener('click', () => {
         if (dirty && hasCase && !confirm('Discard unsaved changes on the current case and open this one?')) return;
-        openCase(c.caseId, browseOpen === 'history' ? (browseWho === 'donor' ? 'dhist' : 'rhist') : null);
+        openCase(c.caseId, browseOpen === 'history' ? (browseWho === 'donor' ? 'dhist' : 'rhist') : browseOpen === 'checklist' ? browseWho : 'summary');
       });
       listBox.appendChild(row);
     });
@@ -1949,7 +2113,7 @@ async function openCase(caseId, tab) {
     S.intake = data.intake || {};
     hasCase = true;
     markClean();
-    activeTab = tab || 'overview';
+    activeTab = tab || 'summary';
     render();
     bgPullHistories();
   } catch (e) {
@@ -2449,6 +2613,27 @@ function init() {
   markClean();
   render();
 }
+/* ===== Auto-update: if a newer version of this page is published, load it ===== */
+const BUILD_ID = 'build-2026-12-23-a';
+async function checkForNewVersion() {
+  try {
+    const r = await fetch(location.pathname + '?nocache=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok) return;
+    const m = (await r.text()).match(/const BUILD_ID = '([^']+)'/);
+    if (!m || m[1] === BUILD_ID) return;
+    if (!dirty && !hasCase) { location.reload(); return; }
+    if (document.getElementById('updBanner')) return;
+    const b = el('div', { id: 'updBanner', style: 'position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:90;background:#224054;color:#fff;padding:10px 16px;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.3);font:14px system-ui,sans-serif;display:flex;gap:12px;align-items:center' });
+    b.appendChild(el('span', { text: 'A new version is available.' }));
+    const bt = el('button', { text: 'Reload now', style: 'padding:5px 12px;border-radius:6px;border:0;cursor:pointer' });
+    bt.addEventListener('click', () => location.reload());
+    b.appendChild(bt); document.body.appendChild(b);
+  } catch (e) { /* offline: ignore */ }
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) checkForNewVersion(); });
+setInterval(checkForNewVersion, 10 * 60 * 1000);
+window.addEventListener('load', () => setTimeout(checkForNewVersion, 3000));
+
 document.addEventListener('DOMContentLoaded', init);
 
 </script>
